@@ -23,6 +23,8 @@ PATTERNS = [
     r"unanimous pass", r"mandatory gate",
     r"(min(imum)?|pass(ing)?)[ _-]score", r"score[ _-]threshold",
     r"routing gate", r"fix\s+blocks", r"blocks shipping",
+    r"budget:(continue|stop|cancel)", r"over[_-]budget", r"budget andon",
+    r"budget-holds",
 ]
 # Case-sensitive: "striker" in lowercase is the fight-animation field for the
 # character landing a hit; the removed risk score is "Striker" / striker.py.
@@ -65,10 +67,11 @@ def self_test():
              "b.py": b"score_gate.check(spec)", "c.md": b"Held: restricted classification review",
              "d.md": b"a written dissent is a veto", "e.md": b"no duplicates, receipts, stop orders",
              "f.md": b"threshold for the image mask", "g.bin": b"\0VAS",
-             "h.py": b'e.get("striker") lands the hit', "i.md": b"STRIKER-SCORE-V2.md spec", "j.md": b"any FIX blocks shipping"}
+             "h.py": b'e.get("striker") lands the hit', "i.md": b"STRIKER-SCORE-V2.md spec", "j.md": b"any FIX blocks shipping",
+             "k.md": b"held over_budget, add budget:continue"}
     hits = scan(files, read=files.__getitem__)
     flagged = {h.split(":", 1)[0] for h in hits}
-    assert flagged == {"a.md", "b.py", "c.md", "d.md", "i.md", "j.md"}, flagged
+    assert flagged == {"a.md", "b.py", "c.md", "d.md", "i.md", "j.md", "k.md"}, flagged
     print("gate_guard self-test OK")
 
 
